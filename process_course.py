@@ -14,14 +14,17 @@ from os.path import join, exists, isdir
 from pandas import read_csv, DataFrame
 
 # setup
-output_dir = 'UGIS-2025-A2'     # directory in which to clone the repositories
-input_csv = 'UGIS-2025-A2/26_February 13, 2026_03.18.csv'    # csv of student IDs and repo links
-student_column = 'Student ID'   # column in the CSV containing the student ID
-repo_column = 'Link'            # column in the repo containing the remote repository reference
-script_name = "assessment2.py"  # name of the script to run
-recalc_git = False              # recalculate git summaries, even where they exist
-run_new_only = True             # only run scripts in repos that are new
-invalid_users = ['jonny-huck', 'gis-123456789']  # invalid users
+output_dir = 'UGIS-2026-A1'                                # directory in which to clone the repositories
+input_csv = 'UGIS-2026-A1/27_December 17, 2026_07.33.csv'  # csv of student IDs and repo links
+script_name = "assessment1.py"                             # name of the script to run
+# ---
+student_column = 'Student ID'                              # column in the CSV containing the student ID
+repo_column = 'Link'                                       # column in the repo containing the remote repository reference
+recalc_git = False                                         # recalculate git summaries, even where they exist
+run_new_only = True                                        # only run scripts in repos that are new
+invalid_users = ['jonny-huck', 'gis-123456789']            # invalid users
+session_interval_mins = 60                                 # max length between commits after which it is considered a separate coding session
+day_offset = 1 
 
 # output data structures
 inaccessible_repos = []
@@ -61,7 +64,7 @@ for n, row in repos.iterrows():
 
         # get the git summary
         try:
-            msg = git_numstat(row[repo_column], student_dir)
+            msg = git_numstat(row[repo_column], student_dir, session_interval_mins)
         except:
             inaccessible_repos.append((row['Student ID'], row['Link']))
             continue
